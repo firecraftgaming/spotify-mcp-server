@@ -243,6 +243,7 @@ const getNowPlaying = defineTool({
 
       const artists = item.artists.map((a) => a.name).join(', ');
       const album = item.album.name;
+      const cover = item.album.images?.[0]?.url; // largest first: 640, 300, 64 px
       const duration = formatDuration(item.duration_ms);
       const progress = formatDuration(playback.progress_ms || 0);
       const isPlaying = playback.is_playing;
@@ -267,6 +268,7 @@ const getNowPlaying = defineTool({
               `**Track**: "${item.name}"\n` +
               `**Artist**: ${artists}\n` +
               `**Album**: ${album}\n` +
+              (cover ? `**Cover**: ${cover}\n` : '') +
               `**Progress**: ${progress} / ${duration}\n` +
               `**ID**: ${item.id}\n` +
               (item.external_ids?.isrc
